@@ -18,3 +18,28 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - name: Install temporary browser test tooling
+        run: |
+          npm install --no-save --package-lock=false playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Apply migrations to disposable local D1
+        run: npm run db:local
+      - name: Verify analytics in Chromium
+        run: |
+          npm run start > /tmp/gather-worker.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8788/api/health >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8788/api/health
+          node scripts/analytics-browser.mjs
+      - name: Upload analytics screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: task-7-browser-evidence
+          path: artifacts/task-7/
+          if-no-files-found: ignore
+      - name: Worker diagnostics
+        if: failure()
+        run: cat /tmp/gather-worker.log || true
