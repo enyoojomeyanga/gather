@@ -51,6 +51,22 @@ export interface Event {
   isPast: boolean
 }
 
+export interface EventAnalyticsSummary {
+  eventId: number
+  title: string
+  capacity: number
+  registered: number
+  seatsRemaining: number
+  fillRate: number
+}
+
+export interface EventAnalytics {
+  event: EventAnalyticsSummary
+  /** UTC registration dates; includes only registrations that still exist. */
+  trend: Array<{ date: string; registered: number; cumulative: number }>
+  comparison: EventAnalyticsSummary[]
+}
+
 export interface Attendee {
   id: number
   event_id: number

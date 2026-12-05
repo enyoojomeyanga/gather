@@ -1,6 +1,8 @@
 export type {
   Attendee,
   Event,
+  EventAnalytics,
+  EventAnalyticsSummary,
   EventCategory,
   EventInput,
   EventSort,

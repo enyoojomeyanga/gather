@@ -16,6 +16,7 @@ import { HACKATHON_BRIEFS, TEAM_ORDER } from "@shared/briefs"
 import { useEffect, useState } from "react"
 import { Navigate, useNavigate } from "react-router-dom"
 
+import { AnalyticsDialog } from "@/components/AnalyticsDialog"
 import { AttendeesDialog } from "@/components/AttendeesDialog"
 import { DateBlock } from "@/components/DateBlock"
 import { EventForm } from "@/components/EventForm"
@@ -326,7 +327,8 @@ export function OrganizerPage() {
                   </div>
                 </div>
 
-                <div className="flex shrink-0 flex-wrap items-center gap-1 self-end sm:self-auto">
+                <div className="flex max-w-full flex-wrap items-center justify-end gap-1 self-end sm:self-auto">
+                  <AnalyticsDialog event={event} />
                   <Button
                     variant="outline"
                     size="sm"
