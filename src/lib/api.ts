@@ -1,6 +1,7 @@
 import type {
   Attendee,
   Event,
+  EventAnalytics,
   EventInput,
   EventSort,
   FieldErrors,
@@ -185,6 +186,12 @@ export const api = {
     request<{ deleted: boolean; alreadyGone: boolean }>(
       `/api/organizer/events/${id}`,
       { method: "DELETE" },
+    ),
+
+  eventAnalytics: (id: number, signal?: AbortSignal) =>
+    request<{ analytics: EventAnalytics }>(
+      `/api/organizer/events/${id}/analytics`,
+      { signal },
     ),
 
   attendees: (id: number) =>
