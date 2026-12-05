@@ -11,6 +11,7 @@ import {
   requireOrganizer,
   startSession,
 } from "./auth"
+import { getEventAnalytics } from "./analytics"
 import type { AppEnv } from "./d1"
 import {
   attendeesToCsv,
@@ -535,6 +536,17 @@ app.delete("/api/organizer/events/:id", async (c) => {
 
   const deleted = await deleteEvent(c.env.DB, id, c.get("organizer").id)
   return c.json({ deleted: true, alreadyGone: !deleted })
+})
+
+app.get("/api/organizer/events/:id/analytics", async (c) => {
+  const id = parseId(c.req.param("id"))
+  if (id === null) return c.json({ message: "Invalid event ID." }, 400)
+
+  const analytics = await getEventAnalytics(c.env.DB, id, c.get("organizer").id)
+  if (!analytics) return c.json({ message: "Event not found." }, 404)
+
+  c.header("Cache-Control", "no-store")
+  return c.json({ analytics })
 })
 
 app.get("/api/organizer/events/:id/attendees", async (c) => {
